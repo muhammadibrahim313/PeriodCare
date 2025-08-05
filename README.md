@@ -65,10 +65,10 @@ Period Care is a comprehensive web platform dedicated to women's health, focusin
 
 ## 💻 Technologies Used
 
-- Frontend: Next.js (React-based framework for fast, SEO-optimized web applications)
+- Frontend: React (Create React App)
 - Backend & Database: Firebase (Real-time database, authentication, and cloud functions)
 - Google Maps API: For the Pad Locator feature, allowing users to find nearby pharmacies
-- Deployment: Vercel (Deployment platform optimized for Next.js applications)
+- Deployment: Vercel (Deployment platform optimized for React applications)
 
 ---
 
@@ -83,7 +83,7 @@ git clone https://github.com/Ahmad-Fakhar/PeriodCare.git
 # Navigate to the project directory
 cd period-care
 
-# Install dependencies
+# Install dependencies (legacy peer deps handled via .npmrc)
 npm install
 
 # Start the development server
