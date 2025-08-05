@@ -14,7 +14,7 @@
                -webkit-text-fill-color: transparent;
                font-size: 1.5em;
                font-weight: bold;">
-    Empowering Women Through Health Education and Support
+    Empowering Women Through Health Education and Support 
   </span>
 </h3>
 
@@ -47,7 +47,7 @@ Period Care is a comprehensive web platform dedicated to women's health, focusin
 - 🩺 **Easy Doctor Appointments**: Book appointments with gynecologists near you
 - 🔔 **Health Reminders**: Get notified about meals, yoga classes, and hydration
 - 💬 **Community Sharing**: Share your stories and experiences anonymously
-- 📍 **Locate Services**: Find nearby medical stores for pills and pads
+- 📍 **Locate Services**: Find nearby medical stores for pills and pads.
 
 ---
 
