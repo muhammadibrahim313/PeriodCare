@@ -6,6 +6,9 @@
 .pnp.js
 pipfile
 
+.env
+.env.*
+.venv
 # testing
 /coverage
 
