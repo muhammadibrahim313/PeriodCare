@@ -1,92 +1,124 @@
 import React, { useState } from "react";
-import "./SignUp.css";
+import "./Login.css";
 import { FaGoogle } from "react-icons/fa";
 import {
-	signInWithPopup,
-	GoogleAuthProvider,
-	signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 import { auth } from "../../firebase";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-	const navigate = useNavigate();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
+  const [loading, setLoading] = useState(false);
 
-	const googleLogin = () => {
-		const provider = new GoogleAuthProvider();
-		signInWithPopup(auth, provider)
-			.then((result) => {
-				// This gives you a Google Access Token. You can use it to access the Google API.
-				const credential = GoogleAuthProvider.credentialFromResult(result);
-				const token = credential.accessToken;
-				// The signed-in user info.
-				const user = result.user;
-				navigate("/dashboard");
+  const msg = (err) => {
+    if (!err) return "";
+    if (err.code === "auth/configuration-not-found") {
+      return "Auth is not fully configured. Check providers and authorized domains in Firebase.";
+    }
+    return err.message || "Request failed";
+  };
 
-				// ...
-			})
-			.catch((error) => {
-				// Handle Errors here.
-				const errorCode = error.code;
-				const errorMessage = error.message;
-				// The email of the user's account used.
-				const email = error.customData.email;
-				// The AuthCredential type that was used.
-				const credential = GoogleAuthProvider.credentialFromError(error);
-				// ...
-			});
-	};
-	const [email, setemail] = useState("");
-	const [password, setpassword] = useState("");
+  const googleLogin = async () => {
+    try {
+      setLoading(true); setError(""); setInfo("");
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(msg(err));
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-	const EmailLogin = () => {
-		signInWithEmailAndPassword(auth, email, password)
-			.then((userCredential) => {
-				// Signed in
-				const user = userCredential.user;
-				navigate("/dashboard")
-				// ...
-			})
-			.catch((error) => {
-				const errorCode = error.code;
-				const errorMessage = error.message;
-			});
-	};
-	return (
-		<div className="bg">
-			<div className="signup">
-				<div className="signup-connect">
-					<h1 style={{ color: "#E73B91" }}>Login with Google</h1>
-					<a href="#" className="btn btn-google" onClick={googleLogin}>
-						<FaGoogle style={{ marginRight: "10px" }} /> Sign in with Google
-					</a>
-				</div>
-				<div className="signup-classic">
-					<h2 style={{ fontWeight: "600", fontSize: "25px" }}>Login</h2>
-					<div className="form">
-						<fieldset className="email">
-							<input
-								type="email"
-								onChange={(e) => setemail(e.target.value)}
-								style={{ color: "black" }}
-								placeholder="email"
-							/>
-						</fieldset>
-						<fieldset className="password">
-							<input
-								type="password"
-								placeholder="password"
-								onChange={(e) => setpassword(e.target.value)}
-							/>
-						</fieldset>
-						<button className="btn" onClick={EmailLogin}>
-							Login
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	);
+  const emailLogin = async (e) => {
+    e.preventDefault();
+    if (!email || !password) return setError("Please fill in email and password");
+    try {
+      setLoading(true); setError(""); setInfo("");
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(msg(err));
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    if (!email) return setError("Enter your email above, then click Forgot Password");
+    try {
+      setLoading(true); setError("");
+      await sendPasswordResetEmail(auth, email);
+      setInfo("Password reset email sent. Check your inbox.");
+    } catch (err) {
+      setError(msg(err));
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <h2 className="auth-title">Login</h2>
+
+        {error && <div className="alert error">{error}</div>}
+        {info && <div className="alert info">{info}</div>}
+
+        <button className="btn btn-google" onClick={googleLogin} disabled={loading}>
+          <FaGoogle style={{ marginRight: 8 }} />
+          {loading ? "Processing..." : "Sign in with Google"}
+        </button>
+
+        <form onSubmit={emailLogin} className="form">
+          <div className="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className="right">
+            <a href="#forgot" onClick={handleResetPassword}>Forgot Password?</a>
+          </div>
+
+          <button type="submit" className="btn btn-primary" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 };
 
 export default Login;

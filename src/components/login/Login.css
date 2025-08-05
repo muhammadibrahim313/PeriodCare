@@ -1,0 +1,87 @@
+/* src/components/login/Login.css */
+:root {
+  --brand: #E73B91;
+  --ink: #111;
+  --ink-2: #333;
+  --bg: #f8f9fb;
+  --card: #fff;
+  --border: #e6e8ec;
+  --ok: #0a4fbf;
+  --err-bg: #ffe8e8;
+  --err-ink: #a20000;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  padding: 24px;
+}
+
+.auth-title {
+  margin: 0 0 12px 0;
+  color: var(--ink);
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.alert.error { background: var(--err-bg); color: var(--err-ink); }
+.alert.info  { background: #e8f3ff; color: var(--ok); }
+
+.form { margin-top: 12px; }
+.form-group { margin-bottom: 12px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+.right { text-align: right; margin-bottom: 12px; }
+
+.btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:disabled { opacity: .75; cursor: not-allowed; }
+
+.btn-google {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #1a73e8;
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
