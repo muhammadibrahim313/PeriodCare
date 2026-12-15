@@ -1,28 +1,17 @@
-
-
 <div align="center">
 
 <p align="center">
-  <img src="logo512.png" alt="LegalBuddy Overview" width="20%"/>
+  <img src="logo512.png" alt="Period Care logo" width="20%"/>
 </p>
 
-#  Period Care🌸
+# Period Care 🌸
 
-<h3>
-  <span style="background: linear-gradient(45deg, #FF69B4, #FF1493, #C71585, #DB7093);
-               -webkit-background-clip: text;
-               -webkit-text-fill-color: transparent;
-               font-size: 1.5em;
-               font-weight: bold;">
-    Empowering Women Through Health Education and Support 
-  </span>
-</h3>
+<h3>Empowering Women Through Health Education and Support</h3>
 
-[![Stars](https://img.shields.io/github/stars/your-username/her-period?style=for-the-badge&logo=starship&color=pink&logoColor=white)](https://github.com/your-username/her-period/stargazers)
-[![Forks](https://img.shields.io/github/forks/your-username/her-period?style=for-the-badge&logo=git&color=purple&logoColor=white)](https://github.com/your-username/her-period/network/members)
-[![PRs](https://img.shields.io/github/issues-pr/your-username/her-period?style=for-the-badge&logo=github&color=rose&logoColor=white)](https://github.com/your-username/her-period/pulls)
-[![Issues](https://img.shields.io/github/issues/your-username/her-period?style=for-the-badge&logo=codeigniter&color=hotpink&logoColor=white)](https://github.com/your-username/her-period/issues)
-[![License](https://img.shields.io/github/license/your-username/her-period?style=for-the-badge&logo=molecule&color=deeppink&logoColor=white)](https://github.com/your-username/her-period/blob/master/LICENSE)
+[![Stars](https://img.shields.io/github/stars/muhammadibrahim313/PeriodCare?style=for-the-badge&logo=starship&color=pink&logoColor=white)](https://github.com/muhammadibrahim313/PeriodCare/stargazers)
+[![Forks](https://img.shields.io/github/forks/muhammadibrahim313/PeriodCare?style=for-the-badge&logo=git&color=purple&logoColor=white)](https://github.com/muhammadibrahim313/PeriodCare/network/members)
+[![PRs](https://img.shields.io/github/issues-pr/muhammadibrahim313/PeriodCare?style=for-the-badge&logo=github&color=rose&logoColor=white)](https://github.com/muhammadibrahim313/PeriodCare/pulls)
+[![Issues](https://img.shields.io/github/issues/muhammadibrahim313/PeriodCare?style=for-the-badge&logo=codeigniter&color=hotpink&logoColor=white)](https://github.com/muhammadibrahim313/PeriodCare/issues)
 
 <p align="center">
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=FF69B4&center=true&vCenter=true&width=435&lines=Empowering+Women's+Health;Tracking+Menstrual+Cycles;Providing+Health+Education;Connecting+with+Doctors" alt="Typing SVG" />
@@ -32,10 +21,10 @@
 
 ---
 
-## 🚀 About  Period Care
+## 🚀 About Period Care
 
 <p align="center">
-  <img src="Blue Dark Professional Geometric Business Project Presentation .png" alt="LegalBuddy Overview" width="80%"/>
+  <img src="Blue%20Dark%20Professional%20Geometric%20Business%20Project%20Presentation%20.png" alt="Period Care overview" width="80%"/>
 </p>
 
 Period Care is a comprehensive web platform dedicated to women's health, focusing on menstrual hygiene, reproductive health, and overall well-being. Our mission is to empower women through education, support, and easy access to healthcare resources.
@@ -65,10 +54,12 @@ Period Care is a comprehensive web platform dedicated to women's health, focusin
 
 ## 💻 Technologies Used
 
-- Frontend: React (Create React App)
-- Backend & Database: Firebase (Real-time database, authentication, and cloud functions)
-- Google Maps API: For the Pad Locator feature, allowing users to find nearby pharmacies
-- Deployment: Vercel (Deployment platform optimized for React applications)
+- **Frontend:** React (Create React App), installable as a PWA
+- **Auth and data:** Firebase (Authentication, Firestore, Storage)
+- **Mood tracker API:** FastAPI with a small NLTK and NumPy model trained in `Mood_tracker/`
+- **Maps:** Google Maps for the pad, clinic and hospital locators
+- **Docker:** `Dockerfile` and `docker-compose.yaml` run the mood API on port 8000
+- **Deployment:** Vercel
 
 ---
 
@@ -78,15 +69,33 @@ To run this project locally:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Ahmad-Fakhar/PeriodCare.git
-
-# Navigate to the project directory
-cd period-care
+git clone https://github.com/muhammadibrahim313/PeriodCare.git
+cd PeriodCare
 
 # Install dependencies (legacy peer deps handled via .npmrc)
 npm install
+```
 
-# Start the development server
+Create a `.env.local` file in the project root with your own Firebase web app settings (it is already in `.gitignore`):
+
+```bash
+REACT_APP_FIREBASE_API_KEY=your-firebase-api-key
+REACT_APP_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+REACT_APP_FIREBASE_PROJECT_ID=your-project-id
+REACT_APP_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
+REACT_APP_FIREBASE_APP_ID=your-app-id
+REACT_APP_FIREBASE_MEASUREMENT_ID=your-measurement-id
+```
+
+Start the mood tracker API, then the website:
+
+```bash
+# Mood tracker API on http://localhost:8000
+docker compose up --build
+# or: pip install -r requirements.txt && uvicorn app.app:app --port 8000
+
+# Website on http://localhost:3000
 npm start
 ```
 
@@ -97,7 +106,7 @@ Visit `http://localhost:3000` in your browser to view the website.
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
 
 ---
 
@@ -137,9 +146,6 @@ This project is licensed under the [MIT License](LICENSE).
     </td>
   </tr>
 </table>
-
-
----
 
 ---
 
